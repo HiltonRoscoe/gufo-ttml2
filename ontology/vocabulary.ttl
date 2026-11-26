@@ -1,0 +1,87 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference decision, before any namespace axiom.
+# Namespaces in XML 1.0 (Third Edition, 8 December 2009) matches
+# https://hiltonroscoe.com/ns/gufo/xmlns# . The edition test passes.
+# A namespace name is a URI reference, and the empty string is not a namespace name.
+# Those axioms hold for the TTML namespace URIs, so this module imports
+# https://hiltonroscoe.com/ns/gufo/xmlns#concepts and uses xmlns:NamespaceName
+# and xmlns:ExpandedName. It does not redeclare them.
+# xmlns:NamespaceWellFormedElement subclasses xml1:Element. The element axiom
+# is false for an infoset-only instance, so no class here subclasses it.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xmlns#using
+# or https://hiltonroscoe.com/ns/gufo/xml# .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#vocabulary> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#> ,
+            <https://hiltonroscoe.com/ns/gufo/xmlns#concepts> ,
+            <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 vocabulary namespaces"@en ;
+    rdfs:comment """Namespace names of TTML2. The namespace-name class is imported. No element class is a subclass of a namespace-well-formed element."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+ttml2:ttNamespace a xmlns:NamespaceName ;
+    rdfs:label "TT namespace"@en ;
+    skos:definition "The namespace name of unqualified TTML element names."@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:parameterNamespace a xmlns:NamespaceName ;
+    rdfs:label "parameter namespace"@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml#parameter" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:stylingNamespace a xmlns:NamespaceName ;
+    rdfs:label "styling namespace"@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml#styling" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:audioNamespace a xmlns:NamespaceName ;
+    rdfs:label "audio namespace"@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml#audio" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:metadataNamespace a xmlns:NamespaceName ;
+    rdfs:label "metadata namespace"@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml#metadata" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:isdNamespace a xmlns:NamespaceName ;
+    rdfs:label "ISD namespace"@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml#isd" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:profileNamespace a xmlns:NamespaceName ;
+    rdfs:label "profile namespace"@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml/profile/" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:featureNamespace a xmlns:NamespaceName ;
+    rdfs:label "feature namespace"@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml/feature/" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:extensionNamespace a xmlns:NamespaceName ;
+    rdfs:label "extension namespace"@en ;
+    xmlns:lexicalForm "http://www.w3.org/ns/ttml/extension/" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:ttLocalName a xmlns:LocalName ;
+    rdfs:label "tt local name"@en ;
+    xmlns:lexicalForm "tt" ;
+    cov:clauseNumber "5.1" .
+
+ttml2:ttExpandedName a xmlns:ExpandedName ;
+    rdfs:label "tt expanded name"@en ;
+    skos:definition "The expanded name of the tt element: the TT namespace name and the local name tt."@en ;
+    xmlns:hasNamespaceName ttml2:ttNamespace ;
+    xmlns:hasLocalName ttml2:ttLocalName ;
+    cov:clauseNumber "5.1" .

@@ -1,0 +1,36 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The publication is the Recommendation of 8 November 2018.
+# The formal language is the rule-set that Recommendation defines.
+# TTML1 and the IMSC documents are not this language.
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 language"@en ;
+    rdfs:comment """The TTML2 Recommendation and the formal language it defines."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+ttml2:Ttml2Recommendation a owl:Class , owl:NamedIndividual , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "TTML2 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states Timed Text Markup Language 2. The edition of 8 November 2018 is the tracked edition."@en ;
+    rdfs:comment "Object, then SubKind. The parent is markup:Recommendation."@en ;
+    cov:clauseNumber "3.1" .
+
+ttml2:Ttml2Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "TTML2 language"@en ;
+    skos:definition "The formal language of timed text defined by the TTML2 Recommendation of 8 November 2018."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "3.1" .

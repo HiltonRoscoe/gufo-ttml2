@@ -1,0 +1,23 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Import closure the gate loads first. This file declares no class.
+# The spine https://hiltonroscoe.com/ns/gufo/ttml2# imports gUFO and markup only.
+# Datatype and value classes are the XSD 1.1 classes. This file imports
+# https://hiltonroscoe.com/ns/gufo/xsddt#builtins and does not import
+# https://hiltonroscoe.com/ns/gufo/xsddt# .
+# Namespace names are the Namespaces in XML 1.0 classes. This file imports
+# https://hiltonroscoe.com/ns/gufo/xmlns#concepts .
+# Citation properties are bookkeeping. The spine does not import them.
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#load> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#builtins> ,
+            <https://hiltonroscoe.com/ns/gufo/xmlns#concepts> ,
+            <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 import closure"@en ;
+    rdfs:comment """
+        Loads the spine, the XSD 1.1 built-in datatypes, the Namespaces in XML 1.0
+        concepts, and the citation vocabulary. No domain class is declared here.
+    """@en .

@@ -1,0 +1,98 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+
+# Citation-record module. Imports the citation vocabulary. Does not import
+# https://hiltonroscoe.com/ns/gufo/xml# , https://hiltonroscoe.com/ns/gufo/xml11# ,
+# https://hiltonroscoe.com/ns/gufo/xmlns# , https://hiltonroscoe.com/ns/gufo/xsddt# ,
+# or any TTML1 or IMSC ontology.
+# A reasoned spine does not import this vocabulary.
+# Edition strings that match are the same edition. The element axiom is still
+# false, so the matching XML and Namespaces ontologies are not imported here.
+# The XSD cited edition and the modeled edition differ. The built-in module
+# is imported from ontology/time.ttl. This file does not import the spine IRI.
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 citation records"@en ;
+    rdfs:comment """Edition strings for documents this module cites. No classes of those documents are declared here."""@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+
+ttml2:xml10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.0"@en ;
+    cit:citedEdition "XML 1.0 (Fifth Edition, 26 November 2008)" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The bibliographic entry is Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008. The modeled spine comment names the same edition. The edition test passes. No import: the element axiom is false for an infoset-only instance."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+ttml2:xmlns10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The bibliographic entry is Namespaces in XML 1.0 (Third Edition), 8 December 2009. The modeled spine comment names the same edition. The edition test passes. ontology/vocabulary.ttl imports the concepts module of this edition. This file does not import the spine."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+ttml2:xml11Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.1"@en ;
+    cit:citedEdition "XML 1.1 (Second Edition), 16 August 2006" ;
+    rdfs:comment "Cited for the NameChar production used by role tokens and feature designations. Not the edition of a TTML document instance. No import."@en .
+
+ttml2:xsd10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2: Datatypes"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "The TTML2 bibliography names XML Schema Part 2: Datatypes, 28 October 2004. The value decision uses the XSD 1.1 ontology. The cited edition and the modeled edition differ. ontology/time.ttl imports https://hiltonroscoe.com/ns/gufo/xsddt#builtins and does not import this spine IRI."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> a owl:NamedIndividual ;
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" .
+
+ttml2:xsd10StructuresCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures, 28 October 2004" ;
+    rdfs:comment "Bibliographic entry. No ontology is modeledBy this record."@en .
+
+ttml2:infosetCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Information Set"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    rdfs:comment "The reduced infoset is defined against this information set. No import. A reduced infoset is not an XML element."@en .
+
+ttml2:smilCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "SMIL 3.0"@en ;
+    cit:citedEdition "Synchronized Multimedia Integration Language (SMIL 3.0), 1 December 2008" ;
+    rdfs:comment "Timing semantics of section 12.4. The interval arithmetic is recorded. No import."@en .
+
+ttml2:ttml1Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "TTML1"@en ;
+    cit:citedEdition "Timed Text Markup Language 1 (TTML1) (Third Edition), 8 November 2018" ;
+    rdfs:comment "A separate edition. This module is about TTML2. Cited and not imported. No class of TTML1 is declared."@en .
+
+ttml2:imsc11Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "IMSC 1.1"@en ;
+    cit:citedEdition "TTML Profiles for Internet Media Subtitles and Captions 1.1, 8 November 2018" ;
+    rdfs:comment "A separate edition in the member list. This module is about TTML2. Cited and not imported. No class of IMSC is declared."@en .
+
+ttml2:imsc101Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "IMSC 1.0.1"@en ;
+    cit:citedEdition "TTML Profiles for Internet Media Subtitles and Captions 1.0.1, 24 April 2018" ;
+    rdfs:comment "A separate edition in the member list. This module is about TTML2. Cited and not imported. No class of IMSC is declared."@en .
+
+ttml2:sdpUsCitation a owl:NamedIndividual ;
+    rdfs:label "SDP-US"@en ;
+    cit:citedEdition "TTML Simple Delivery Profile for Closed Captions (US), W3C WG Note, 5 February 2013" ;
+    rdfs:comment "A W3C Note in the member list, not a Recommendation. No Note class is declared. Cited and not imported."@en .

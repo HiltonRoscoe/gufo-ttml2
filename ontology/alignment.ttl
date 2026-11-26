@@ -1,0 +1,37 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference decision, before the alignment triples.
+# XML 1.0 (Fifth Edition, 26 November 2008) matches
+# https://hiltonroscoe.com/ns/gufo/xml# . The edition test passes.
+# xml1:Element requires exactly one element type and is a tag-delimited node.
+# A TTML document instance may be a reduced infoset and not a concrete
+# XML 1.0 document, so that parent axiom is false.
+# Related, different identity: new classes, markup:alignsWith, not rdfs:subClassOf.
+# xmlns:NamespaceWellFormedElement subclasses xml1:Element, so the same
+# false axiom blocks a subclass. The alignment target is an individual.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xml#
+# or https://hiltonroscoe.com/ns/gufo/xmlns#using .
+# markup:alignsWith is the only alignment property, declared in markup.
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 alignment"@en ;
+    rdfs:comment """Alignment with XML 1.0 elements and documents. No subclass of those classes."""@en .
+
+ttml2:ContentElement a owl:NamedIndividual ;
+    markup:alignsWith xml1:Element , xmlns:NamespaceWellFormedElement .
+
+ttml2:DocumentInstance a owl:NamedIndividual ;
+    markup:alignsWith xml1:Document .
+
+xml1:Element a owl:NamedIndividual .
+xml1:Document a owl:NamedIndividual .
+xmlns:NamespaceWellFormedElement a owl:NamedIndividual .

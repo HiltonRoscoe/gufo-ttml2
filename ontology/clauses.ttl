@@ -1,0 +1,226 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#clauses> a owl:Ontology ;
+    dc:title "gUFO-Timed Text Markup Language 2 clause manifest"@en ;
+    rdfs:comment "Leaves of this claim. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Later vocabulary, style attributes, and feature designations are not leaves of this claim."@en .
+
+ttml2:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Conformance"@en .
+
+ttml2:Clause-3_1 a cov:Clause ;
+    cov:parentClause ttml2:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Content conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 Content conformance"@en .
+
+ttml2:Clause-3_2 a cov:Clause ;
+    cov:parentClause ttml2:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Processor conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3.2 Processor conformance"@en .
+
+ttml2:Clause-3_2_2 a cov:Clause ;
+    cov:parentClause ttml2:Clause-3_2 ;
+    cov:clauseNumber "3.2.2" ;
+    cov:clauseTitle "Transformation processor conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.2 Transformation processor conformance"@en .
+
+ttml2:Clause-3_2_3 a cov:Clause ;
+    cov:parentClause ttml2:Clause-3_2 ;
+    cov:clauseNumber "3.2.3" ;
+    cov:clauseTitle "Presentation processor conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.3 Presentation processor conformance"@en .
+
+ttml2:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Document types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4 Document types"@en .
+
+ttml2:Clause-4_1 a cov:Clause ;
+    cov:parentClause ttml2:Clause-4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "Content document type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 Content document type"@en .
+
+ttml2:Clause-4_2 a cov:Clause ;
+    cov:parentClause ttml2:Clause-4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "Intermediate document type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2 Intermediate document type"@en .
+
+ttml2:Clause-4_3 a cov:Clause ;
+    cov:parentClause ttml2:Clause-4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Profile document type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3 Profile document type"@en .
+
+ttml2:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Vocabulary"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Vocabulary"@en .
+
+ttml2:Clause-5_1 a cov:Clause ;
+    cov:parentClause ttml2:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Namespaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Namespaces"@en .
+
+ttml2:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "8 Content"@en .
+
+ttml2:Clause-8_1 a cov:Clause ;
+    cov:parentClause ttml2:Clause-8 ;
+    cov:clauseNumber "8.1" ;
+    cov:clauseTitle "Content element vocabulary"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "8.1 Content element vocabulary"@en .
+
+ttml2:Clause-8_1_1 a cov:Clause ;
+    cov:parentClause ttml2:Clause-8_1 ;
+    cov:clauseNumber "8.1.1" ;
+    cov:clauseTitle "tt"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.1 tt"@en .
+
+ttml2:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ;
+    cov:clauseTitle "Timing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "12 Timing"@en .
+
+ttml2:Clause-12_3 a cov:Clause ;
+    cov:parentClause ttml2:Clause-12 ;
+    cov:clauseNumber "12.3" ;
+    cov:clauseTitle "Time value expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "12.3 Time value expressions"@en .
+
+ttml2:Clause-12_3_1 a cov:Clause ;
+    cov:parentClause ttml2:Clause-12_3 ;
+    cov:clauseNumber "12.3.1" ;
+    cov:clauseTitle "time-expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "12.3.1 time-expression"@en .
+
+ttml2:Clause-12_4 a cov:Clause ;
+    cov:parentClause ttml2:Clause-12 ;
+    cov:clauseNumber "12.4" ;
+    cov:clauseTitle "Timing semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "12.4 Timing semantics"@en .
+
+ttml2:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "Concrete encoding"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "A Concrete encoding"@en .
+
+ttml2:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Reduced XML infoset"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "B Reduced XML infoset"@en .
+
+ttml2:Clause-B_2 a cov:Clause ;
+    cov:parentClause ttml2:Clause-B ;
+    cov:clauseNumber "B.2" ;
+    cov:clauseTitle "Element information item"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "B.2 Element information item"@en .
+
+ttml2:Clause-I a cov:Clause ;
+    cov:clauseNumber "I" ;
+    cov:clauseTitle "Time expression semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "I Time expression semantics"@en .
+
+ttml2:Clause-I_1 a cov:Clause ;
+    cov:parentClause ttml2:Clause-I ;
+    cov:clauseNumber "I.1" ;
+    cov:clauseTitle "Clock time base"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "I.1 Clock time base"@en .
+
+ttml2:Clause-I_2 a cov:Clause ;
+    cov:parentClause ttml2:Clause-I ;
+    cov:clauseNumber "I.2" ;
+    cov:clauseTitle "Media time base"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "I.2 Media time base"@en .
+
+ttml2:Clause-I_3 a cov:Clause ;
+    cov:parentClause ttml2:Clause-I ;
+    cov:clauseNumber "I.3" ;
+    cov:clauseTitle "SMPTE time base"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "I.3 SMPTE time base"@en .

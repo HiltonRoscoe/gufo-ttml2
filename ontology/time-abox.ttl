@@ -1,0 +1,38 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#time-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#time> ;
+    dc:title "gUFO-Timed Text Markup Language 2 time examples"@en ;
+    rdfs:comment """An offset expression denotes a duration coordinate. The timing magnitude of the sample element carries the lexical form."""@en .
+
+ttml2:sampleOffset a ttml2:OffsetCoordinate ;
+    rdfs:label "sample offset coordinate"@en ;
+    xsddt:hasDatatype xsddt:duration .
+
+ttml2:sampleClock a ttml2:ClockCoordinate ;
+    rdfs:label "sample clock coordinate"@en ;
+    xsddt:hasDatatype xsddt:duration .
+
+ttml2:sampleWallclock a ttml2:WallclockCoordinate ;
+    rdfs:label "sample wallclock coordinate"@en ;
+    xsddt:hasDatatype xsddt:dateTime .
+
+ttml2:sampleOffsetExpression a ttml2:OffsetTimeExpression ;
+    rdfs:label "sample offset expression"@en ;
+    ttml2:hasTimeBase ttml2:mediaTimeBase ;
+    ttml2:denotesCoordinate ttml2:sampleOffset .
+
+ttml2:sampleWallclockExpression a ttml2:WallclockTimeExpression ;
+    rdfs:label "sample wallclock expression"@en ;
+    ttml2:hasTimeBase ttml2:clockTimeBase ;
+    ttml2:denotesCoordinate ttml2:sampleWallclock .
+
+ttml2:sampleTiming a ttml2:TimingMagnitude ;
+    rdfs:label "sample timing magnitude"@en ;
+    ttml2:inheresInTimed ttml2:sampleTt ;
+    ttml2:hasTimeLexical "1s" ;
+    ttml2:measuresCoordinate ttml2:sampleOffset .
