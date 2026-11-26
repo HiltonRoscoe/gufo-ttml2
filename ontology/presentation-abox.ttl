@@ -1,0 +1,25 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#presentation-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#presentation> ;
+    dc:title "gUFO-Timed Text Markup Language 2 presentation examples"@en ;
+    rdfs:comment """A presentation processor performs a presentation of the sample content document."""@en .
+
+ttml2:samplePresenter a ttml2:PresentationProcessor ;
+    rdfs:label "sample presentation processor"@en .
+
+ttml2:samplePresentation a ttml2:Presentation ;
+    rdfs:label "sample presentation"@en ;
+    ttml2:presents ttml2:sampleContentDocument ;
+    ttml2:performedBy ttml2:samplePresenter .
+
+ttml2:sampleTransformer a ttml2:TransformationProcessor ;
+    rdfs:label "sample transformation processor"@en .
+
+ttml2:sampleTransformation a ttml2:Transformation ;
+    rdfs:label "sample transformation"@en ;
+    ttml2:transforms ttml2:sampleContentDocument ;
+    ttml2:performedBy ttml2:sampleTransformer .

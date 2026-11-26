@@ -1,0 +1,137 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference decision, before any element axiom.
+# XML 1.0 (Fifth Edition, 26 November 2008) matches
+# https://hiltonroscoe.com/ns/gufo/xml# . The edition test passes.
+# xml1:Element is a tag-delimited node with exactly one element type.
+# xml1:Document requires well-formedness and exactly one document type.
+# Section 3.1 conforms a document instance to the reduced infoset.
+# Appendix A says a concrete encoding should be well-formed XML 1.0.
+# That parent axiom does not hold for every document instance.
+# ttml2:ContentElement and ttml2:DocumentInstance are not subclasses of
+# xml1:Element or xml1:Document. Alignment is ontology/alignment.ttl.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xml# .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#documents> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 documents"@en ;
+    rdfs:comment """Document instances, content elements, document types, and concrete encodings. Not subclasses of the XML 1.0 element or document."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+ttml2:DocumentInstance a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "document instance"@en ;
+    skos:definition "A TTML document instance: a collection of content elements that satisfies the reduced XML infoset of this Recommendation. A concrete XML 1.0 encoding is permitted and is not required."@en ;
+    rdfs:comment "Object, then Kind. A functional complex. Not a subclass of xml1:Document. The XML document requires a document type and well-formedness that an infoset-only instance does not have."@en ;
+    cov:clauseNumber "3.1" .
+
+ttml2:ContentElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "content element"@en ;
+    skos:definition "An element information item of a TTML document instance. It is a node of the reduced infoset. It is not, by that fact, a tag-delimited XML 1.0 element."@en ;
+    rdfs:comment "Object, then Kind. A functional complex. Not a subclass of xml1:Element. The XML element axiom, exactly one element type and delimiting tags, is false for an infoset-only instance."@en ;
+    cov:clauseNumber "B.2" .
+
+ttml2:TtElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ttml2:ContentElement ;
+    rdfs:label "tt element"@en ;
+    skos:definition "The tt element, the root element of a content document instance."@en ;
+    rdfs:comment "Object, then SubKind. The parent is ttml2:ContentElement."@en ;
+    cov:clauseNumber "8.1.1" .
+
+ttml2:hasRootElement a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has root element"@en ;
+    skos:definition "Relates a document instance to its root content element."@en ;
+    rdfs:domain ttml2:DocumentInstance ;
+    rdfs:range ttml2:ContentElement ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "8.1.1" .
+
+# Powertype. A type of documents, not itself a document.
+ttml2:AbstractDocumentType a owl:Class , gufo:Type ;
+    gufo:categorizes ttml2:DocumentInstance ;
+    rdfs:label "abstract document type"@en ;
+    skos:definition "A type of TTML document instances. A specific document type is an instance of this class and a subclass of document instance."@en ;
+    rdfs:comment "Types, then Type. Not an endurant. Both punning facets are asserted on each specific type."@en ;
+    cov:clauseNumber "4" .
+
+ttml2:ContentDocumentType a owl:Class , owl:NamedIndividual , gufo:SubKind , ttml2:AbstractDocumentType ;
+    rdfs:subClassOf ttml2:DocumentInstance ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ttml2:hasRootElement ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass ttml2:TtElement
+    ] ;
+    rdfs:label "content document type"@en ;
+    skos:definition "A document instance whose root is a tt element and whose vocabulary is the content profile of this Recommendation."@en ;
+    rdfs:comment "Object, then SubKind. Also an instance of the document-type powertype."@en ;
+    cov:clauseNumber "4.1" .
+
+ttml2:IntermediateDocumentType a owl:Class , owl:NamedIndividual , gufo:SubKind , ttml2:AbstractDocumentType ;
+    rdfs:subClassOf ttml2:DocumentInstance ;
+    rdfs:label "intermediate document type"@en ;
+    skos:definition "A document instance in the intermediate synchronic form. Its root is not the tt element of a content document."@en ;
+    rdfs:comment "Object, then SubKind. Also an instance of the document-type powertype. The ISD vocabulary is not a second language and is not a leaf of this claim."@en ;
+    cov:clauseNumber "4.2" .
+
+ttml2:ProfileDocumentType a owl:Class , owl:NamedIndividual , gufo:SubKind , ttml2:AbstractDocumentType ;
+    rdfs:subClassOf ttml2:DocumentInstance ;
+    rdfs:label "profile document type"@en ;
+    skos:definition "A document instance that defines a processor profile. It is not a content document."@en ;
+    rdfs:comment "Object, then SubKind. Also an instance of the document-type powertype."@en ;
+    cov:clauseNumber "4.3" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ttml2:ContentDocumentType ttml2:IntermediateDocumentType ttml2:ProfileDocumentType ) .
+
+# Concrete encoding is an abstract individual. It is not an XML document.
+ttml2:ConcreteEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "concrete encoding"@en ;
+    skos:definition "A way a document instance is serialized. The reduced infoset does not by itself choose an encoding."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "A" .
+
+ttml2:Xml10ConcreteEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ttml2:ConcreteEncoding ;
+    rdfs:label "XML 1.0 concrete encoding"@en ;
+    skos:definition "A concrete encoding that is a well-formed XML 1.0 document. Appendix A recommends this encoding. It does not require it."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "A" .
+
+ttml2:InfosetConcreteEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ttml2:ConcreteEncoding ;
+    owl:disjointWith ttml2:Xml10ConcreteEncoding ;
+    rdfs:label "infoset concrete encoding"@en ;
+    skos:definition "A concrete encoding that supplies the reduced infoset and is not a well-formed XML 1.0 document."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with the XML 1.0 encoding."@en ;
+    cov:clauseNumber "3.1" .
+
+ttml2:hasConcreteEncoding a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has concrete encoding"@en ;
+    skos:definition "Relates a content element to the one concrete encoding of its document, when an encoding is given."@en ;
+    rdfs:domain ttml2:ContentElement ;
+    rdfs:range ttml2:ConcreteEncoding ;
+    rdfs:comment "Not a relator. Not every element is the XML 1.0 encoding."@en ;
+    cov:clauseNumber "A" .
+
+ttml2:xml10Encoding a ttml2:Xml10ConcreteEncoding ;
+    rdfs:label "XML 1.0 encoding"@en .
+
+ttml2:infosetEncoding a ttml2:InfosetConcreteEncoding ;
+    rdfs:label "infoset encoding"@en .
+
+ttml2:xml10Encoding owl:differentFrom ttml2:infosetEncoding .

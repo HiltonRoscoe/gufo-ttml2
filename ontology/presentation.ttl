@@ -1,0 +1,82 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# A presentation is an event. The processor that performs it is an object.
+# A transformation is an event. It is not the presentation.
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#presentation> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 presentation"@en ;
+    rdfs:comment """Presentation and transformation are events. Processors are objects."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+ttml2:ContentProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "content processor"@en ;
+    skos:definition "A processor that reads a document instance. Two conforming processors need not produce the same result."@en ;
+    rdfs:comment "Object, then Kind. No finer gUFO class: a processor is not a functional complex, a collection, or a quantity."@en ;
+    cov:clauseNumber "3.2.3" .
+
+ttml2:PresentationProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ttml2:ContentProcessor ;
+    rdfs:label "presentation processor"@en ;
+    skos:definition "A content processor whose purpose is to lay out, format, and render a document instance."@en ;
+    rdfs:comment "Object, then SubKind. The parent is ttml2:ContentProcessor. The presentation is the event, not this processor."@en ;
+    cov:clauseNumber "3.2.3" .
+
+ttml2:TransformationProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ttml2:ContentProcessor ;
+    rdfs:label "transformation processor"@en ;
+    skos:definition "A content processor whose purpose is to rewrite a document instance into another document instance."@en ;
+    rdfs:comment "Object, then SubKind. The parent is ttml2:ContentProcessor. The transformation is the event, not this processor."@en ;
+    cov:clauseNumber "3.2.2" .
+
+ttml2:Presentation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith ttml2:ContentElement , ttml2:ContentProcessor , ttml2:Transformation ;
+    rdfs:label "presentation"@en ;
+    skos:definition "An event in which a presentation processor lays out, formats, and renders a document instance."@en ;
+    rdfs:comment "Event, then EventType. The presentation is the event. The processor is the object."@en ;
+    cov:clauseNumber "3.2.3" .
+
+ttml2:Transformation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith ttml2:ContentElement , ttml2:ContentProcessor ;
+    rdfs:label "transformation"@en ;
+    skos:definition "An event in which a transformation processor rewrites a document instance into another document instance."@en ;
+    rdfs:comment "Event, then EventType. The transformation is the event. The processor is the object."@en ;
+    cov:clauseNumber "3.2.2" .
+
+ttml2:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates a presentation or a transformation to the content processor that performs it."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ttml2:Presentation ttml2:Transformation ) ] ;
+    rdfs:range ttml2:ContentProcessor ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "3.2.3" .
+
+ttml2:presents a owl:ObjectProperty ;
+    rdfs:label "presents"@en ;
+    skos:definition "Relates a presentation to the document instance that is presented."@en ;
+    rdfs:domain ttml2:Presentation ;
+    rdfs:range ttml2:DocumentInstance ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "3.2.3" .
+
+ttml2:transforms a owl:ObjectProperty ;
+    rdfs:label "transforms"@en ;
+    skos:definition "Relates a transformation to the document instance that is rewritten."@en ;
+    rdfs:domain ttml2:Transformation ;
+    rdfs:range ttml2:DocumentInstance ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "3.2.2" .

@@ -1,0 +1,199 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#core-cq> a owl:Ontology ;
+    dc:title "gUFO-Timed Text Markup Language 2 competency questions"@en ;
+    rdfs:comment "A presentation is an event. A time coordinate is an atomic value. An element aligns with XML and is not a subclass of it. A negative is an inconsistency probe or an asserted disjoint."@en .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-imports-xsd-builtins> a cq:Question ;
+    cq:id "imports-xsd-builtins" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/ttml2#load> owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#builtins> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-duration-is-type> a cq:Question ;
+    cq:id "duration-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsddt:duration a gufo:Type }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-coordinate-is-atomic> a cq:Question ;
+    cq:id "coordinate-is-atomic" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { ttml2:sampleOffset a xsddt:AtomicValue , gufo:AbstractIndividual ; xsddt:hasDatatype xsddt:duration }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-wallclock-is-datetime> a cq:Question ;
+    cq:id "wallclock-is-datetime" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { ttml2:sampleWallclock a ttml2:WallclockCoordinate ; xsddt:hasDatatype xsddt:dateTime }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-presentation-is-event> a cq:Question ;
+    cq:id "presentation-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { ttml2:samplePresentation a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-processor-is-object> a cq:Question ;
+    cq:id "processor-is-object" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { ttml2:samplePresenter a gufo:Object }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-element-aligns-xml> a cq:Question ;
+    cq:id "element-aligns-xml" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { ttml2:ContentElement markup:alignsWith xml1:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-document-aligns-xml> a cq:Question ;
+    cq:id "document-aligns-xml" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { ttml2:DocumentInstance markup:alignsWith xml1:Document }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-namespace-name> a cq:Question ;
+    cq:id "namespace-name" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK { ttml2:ttNamespace a xmlns:NamespaceName ; xmlns:lexicalForm "http://www.w3.org/ns/ttml" }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-recommendation-defines-language> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { ttml2:thisRecommendation markup:defines ttml2:thisLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-timing-uses-quality-value> a cq:Question ;
+    cq:id "timing-uses-quality-value" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { ttml2:sampleTiming a gufo:Quality ; ttml2:hasTimeLexical "1s" }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-offset-not-wallclock> a cq:Question ;
+    cq:id "offset-not-wallclock" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ttml2:OffsetCoordinate ;
+    cq:right ttml2:WallclockCoordinate .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-presentation-not-element> a cq:Question ;
+    cq:id "presentation-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ttml2:Presentation ;
+    cq:right ttml2:ContentElement .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-presentation-not-processor> a cq:Question ;
+    cq:id "presentation-not-processor" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ttml2:Presentation ;
+    cq:right ttml2:ContentProcessor .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-inconsistent-element-subclass> a cq:Question ;
+    cq:id "inconsistent-element-subclass" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/ttml2#probe-element> a owl:Ontology .
+        ttml2:ContentElement rdfs:subClassOf xml1:Element .
+        xml1:Element rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty ttml2:hasConcreteEncoding ;
+            owl:hasValue ttml2:xml10Encoding
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-inconsistent-coordinate-is-datatype> a cq:Question ;
+    cq:id "inconsistent-coordinate-is-datatype" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/ttml2#probe-coordinate> a owl:Ontology .
+        ttml2:probeOffset a ttml2:OffsetCoordinate , xsddt:Datatype .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#cq-inconsistent-presentation-is-element> a cq:Question ;
+    cq:id "inconsistent-presentation-is-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/ttml2#probe-presentation> a owl:Ontology .
+        ttml2:sampleTt a ttml2:Presentation .
+        """ .

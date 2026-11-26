@@ -1,0 +1,17 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#documents-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#documents> ;
+    dc:title "gUFO-Timed Text Markup Language 2 document examples"@en ;
+    rdfs:comment """A content document whose tt element is carried by the reduced infoset, not by a concrete XML 1.0 encoding."""@en .
+
+ttml2:sampleTt a ttml2:TtElement ;
+    rdfs:label "sample tt element"@en ;
+    ttml2:hasConcreteEncoding ttml2:infosetEncoding .
+
+ttml2:sampleContentDocument a ttml2:ContentDocumentType ;
+    rdfs:label "sample content document"@en ;
+    ttml2:hasRootElement ttml2:sampleTt .

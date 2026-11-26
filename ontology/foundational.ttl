@@ -1,0 +1,61 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any domain axiom. This spine declares no domain class.
+# Timed Text Markup Language 2, W3C Recommendation, 8 November 2018.
+# TTML1 (Third Edition, 8 November 2018), IMSC 1.1 (8 November 2018),
+# IMSC 1.0.1 (24 April 2018), and the SDP-US Note (5 February 2013)
+# are other editions. They are cited in ontology/references.ttl.
+# This module is about TTML2. It does not import them and declares no class of them.
+#
+# XML 1.0 (Fifth Edition, 26 November 2008) is the same edition as
+# https://hiltonroscoe.com/ns/gufo/xml# . The edition test passes.
+# xml1:Element is a tag-delimited node with exactly one element type, and
+# xml1:Document requires a document type and well-formedness.
+# A TTML document instance may be a reduced infoset rather than a concrete
+# XML 1.0 document (Appendix A is SHOULD). That parent axiom is false.
+# Elements and document instances are aligned in ontology/alignment.ttl.
+# This spine does not import https://hiltonroscoe.com/ns/gufo/xml# .
+#
+# Namespaces in XML 1.0 (Third Edition, 8 December 2009) is the same edition as
+# https://hiltonroscoe.com/ns/gufo/xmlns# . Namespace names are that construct.
+# ontology/vocabulary.ttl imports https://hiltonroscoe.com/ns/gufo/xmlns#concepts .
+# It does not subclass xmlns:NamespaceWellFormedElement, because that class
+# subclasses xml1:Element and the element axiom above is false.
+#
+# XML 1.1 is cited for the NameChar production only. It is not this document's edition.
+# The bibliographic datatype entry is XML Schema Part 2: Datatypes, 28 October 2004.
+# The value decision uses XSD 1.1 Part 2 at
+# https://hiltonroscoe.com/ns/gufo/xsddt#builtins from commit
+# 2d5a1163de507439da746c42cb012625c5a865ce.
+# ontology/time.ttl imports that module. It does not import
+# https://hiltonroscoe.com/ns/gufo/xsddt# and it does not redeclare a datatype
+# or a value class. A datatype is a gufo:Type. An atomic value is the abstract individual.
+#
+# A presentation is an event. The processor is an object.
+# This spine imports gUFO and markup only.
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for Timed Text Markup Language 2, 8 November 2018.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared. Reference decisions are in this comment
+        and repeated in the module that states the axiom.
+        Publication, formal language, constraint, violation, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        ttml2:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+ttml2:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

@@ -1,0 +1,102 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#coverage> a owl:Ontology ;
+    dc:title "gUFO-Timed Text Markup Language 2 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+ttml2:Coverage-3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:DocumentInstance ;
+    rdfs:label "3.1 coverage"@en .
+
+ttml2:Coverage-3_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:Transformation ;
+    rdfs:label "3.2.2 coverage"@en .
+
+ttml2:Coverage-3_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:Presentation ;
+    rdfs:label "3.2.3 coverage"@en .
+
+ttml2:Coverage-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:ContentDocumentType ;
+    rdfs:label "4.1 coverage"@en .
+
+ttml2:Coverage-4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:IntermediateDocumentType ;
+    rdfs:label "4.2 coverage"@en .
+
+ttml2:Coverage-4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:ProfileDocumentType ;
+    rdfs:label "4.3 coverage"@en .
+
+ttml2:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:ttNamespace ;
+    rdfs:label "5.1 coverage"@en .
+
+ttml2:Coverage-8_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:TtElement ;
+    rdfs:label "8.1.1 coverage"@en .
+
+ttml2:Coverage-12_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:TimeExpression ;
+    rdfs:label "12.3.1 coverage"@en .
+
+ttml2:Coverage-12_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:TimeContainer ;
+    rdfs:label "12.4 coverage"@en .
+
+ttml2:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:ConcreteEncoding ;
+    rdfs:label "A coverage"@en .
+
+ttml2:Coverage-B_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy ttml2:ContentElement ;
+    rdfs:label "B.2 coverage"@en .
+
+ttml2:Coverage-I_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "I.1" ;
+    cov:status "recorded" ;
+    cov:addressedBy ttml2:ClockCoordinate ;
+    cov:nonAxiomatizationRationale "The clock-time mapping to a media time depends on the time base, the frame rate, and the tick rate. That function is not an OWL 2 DL class axiom. The coordinate the mapping produces is encoded at 12.3.1." ;
+    rdfs:label "I.1 coverage"@en .
+
+ttml2:Coverage-I_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "I.2" ;
+    cov:status "recorded" ;
+    cov:addressedBy ttml2:OffsetCoordinate ;
+    cov:nonAxiomatizationRationale "The media-time mapping from an offset or a clock expression depends on the media time base and the frame rate. That function is not an OWL 2 DL class axiom. The offset coordinate is encoded at 12.3.1." ;
+    rdfs:label "I.2 coverage"@en .
+
+ttml2:Coverage-I_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "I.3" ;
+    cov:status "recorded" ;
+    cov:addressedBy ttml2:TimeBase ;
+    cov:nonAxiomatizationRationale "The SMPTE mapping counts frames, sub-frames, and drop-frame adjustments against the tick rate. That arithmetic is not an OWL 2 DL class axiom. The time base individual remains." ;
+    rdfs:label "I.3 coverage"@en .

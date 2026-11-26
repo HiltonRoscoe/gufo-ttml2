@@ -1,0 +1,205 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# VALUE DECISION, before any class.
+# A datatype that classifies values is a gufo:Type. An atomic value is the
+# abstract individual. This module imports
+# https://hiltonroscoe.com/ns/gufo/xsddt#builtins
+# (commit 2d5a1163de507439da746c42cb012625c5a865ce).
+# It does not import https://hiltonroscoe.com/ns/gufo/xsddt# .
+# It does not redeclare xsddt:Datatype, xsddt:AtomicValue, xsddt:Value,
+# xsddt:duration, or xsddt:dateTime.
+# The bibliographic entry in TTML2 is XML Schema Part 2: Datatypes,
+# 28 October 2004. That cited edition is not the modeled edition.
+# The import is the value decision, through the built-in module, not an
+# import of a different edition's spine.
+# A time coordinate is an atomic value. An offset coordinate and a clock
+# coordinate are classified by xsddt:duration. A wallclock coordinate is
+# classified by xsddt:dateTime.
+# A timing magnitude is a quality of a timed element. It uses
+# gufo:hasQualityValue for the lexical form. The quality is not the atomic value.
+# A time expression is TTML syntax. It is not a subclass of xsddt:Literal.
+# Frame, tick, and media-time arithmetic stays recorded. The coordinate classes remain.
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#time> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#builtins> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 time"@en ;
+    rdfs:comment """Time expressions, time coordinates as atomic values, and timing magnitudes as qualities. Datatype and value classes are imported."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+ttml2:TimeBase a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "time base"@en ;
+    skos:definition "The parameter that says which clock a time expression is read against: clock, media, or SMPTE."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:clockTimeBase a ttml2:TimeBase ;
+    rdfs:label "clock time base"@en .
+
+ttml2:mediaTimeBase a ttml2:TimeBase ;
+    rdfs:label "media time base"@en .
+
+ttml2:smpteTimeBase a ttml2:TimeBase ;
+    rdfs:label "SMPTE time base"@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( ttml2:clockTimeBase ttml2:mediaTimeBase ttml2:smpteTimeBase ) .
+
+ttml2:TimeExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "time expression"@en ;
+    skos:definition "A syntactic expression that denotes a coordinate in a time base. The expression is not the coordinate and not the datatype."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of xsddt:Literal."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:OffsetTimeExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ttml2:TimeExpression ;
+    rdfs:label "offset time expression"@en ;
+    skos:definition "A time expression written as an offset, such as a duration count."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:ClockTimeExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ttml2:TimeExpression ;
+    rdfs:label "clock time expression"@en ;
+    skos:definition "A time expression written as a clock time."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:WallclockTimeExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ttml2:TimeExpression ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ttml2:hasTimeBase ;
+        owl:hasValue ttml2:clockTimeBase
+    ] ;
+    rdfs:label "wallclock time expression"@en ;
+    skos:definition "A time expression written as a wallclock time. It is used when the time base is clock."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The clock time base is the value of hasTimeBase."@en ;
+    cov:clauseNumber "12.3.1" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ttml2:OffsetTimeExpression ttml2:ClockTimeExpression ttml2:WallclockTimeExpression ) .
+
+ttml2:hasTimeBase a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has time base"@en ;
+    skos:definition "Relates a time expression to the time base it is read against."@en ;
+    rdfs:domain ttml2:TimeExpression ;
+    rdfs:range ttml2:TimeBase ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:TimeCoordinate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:AtomicValue ;
+    owl:disjointWith xsddt:Datatype ;
+    rdfs:label "time coordinate"@en ;
+    skos:definition "An atomic value that a time expression denotes. The coordinate is the abstract individual. It is not the datatype that classifies it and not a quality."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a datatype and not a subclass of xsddt:duration or xsddt:dateTime."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:OffsetCoordinate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ttml2:TimeCoordinate ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xsddt:hasDatatype ;
+        owl:hasValue xsddt:duration
+    ] ;
+    rdfs:label "offset coordinate"@en ;
+    skos:definition "A time coordinate classified by the duration datatype."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Classified by the imported duration datatype."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:ClockCoordinate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ttml2:TimeCoordinate ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xsddt:hasDatatype ;
+        owl:hasValue xsddt:duration
+    ] ;
+    rdfs:label "clock coordinate"@en ;
+    skos:definition "A time coordinate of a clock-time expression, classified by the duration datatype."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Classified by the imported duration datatype."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:WallclockCoordinate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ttml2:TimeCoordinate ;
+    owl:disjointWith ttml2:OffsetCoordinate , ttml2:ClockCoordinate ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xsddt:hasDatatype ;
+        owl:hasValue xsddt:dateTime
+    ] ;
+    rdfs:label "wallclock coordinate"@en ;
+    skos:definition "A time coordinate of a wallclock expression, classified by the dateTime datatype."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Classified by the imported dateTime datatype. Disjoint with duration coordinates."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:denotesCoordinate a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "denotes coordinate"@en ;
+    skos:definition "Relates a time expression to the one time coordinate it denotes. This is not xsddt:denotes, whose subject is a literal."@en ;
+    rdfs:domain ttml2:TimeExpression ;
+    rdfs:range ttml2:TimeCoordinate ;
+    rdfs:comment "Not a relator. Not xsddt:denotes."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:TimingMagnitude a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "timing magnitude"@en ;
+    skos:definition "A magnitude of time that inheres in a timed element. The lexical form is a quality value. The coordinate it measures is an abstract individual, not this quality."@en ;
+    rdfs:comment "Quality, then Kind. The lexical form uses gufo:hasQualityValue."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:inheresInTimed a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "inheres in timed element"@en ;
+    skos:definition "Relates a timing magnitude to the content element it inheres in."@en ;
+    rdfs:domain ttml2:TimingMagnitude ;
+    rdfs:range ttml2:ContentElement ;
+    rdfs:comment "A subproperty of gufo:inheresIn."@en ;
+    cov:clauseNumber "12.4" .
+
+ttml2:hasTimeLexical a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:label "time lexical form"@en ;
+    skos:definition "The lexical form of a timing magnitude."@en ;
+    rdfs:domain ttml2:TimingMagnitude ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A subproperty of gufo:hasQualityValue. The value is the lexical form, not the atomic coordinate."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:measuresCoordinate a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "measures coordinate"@en ;
+    skos:definition "Relates a timing magnitude to the time coordinate it measures."@en ;
+    rdfs:domain ttml2:TimingMagnitude ;
+    rdfs:range ttml2:TimeCoordinate ;
+    rdfs:comment "Not a relator. The quality and the atomic value stay distinct."@en ;
+    cov:clauseNumber "12.3.1" .
+
+ttml2:TimeContainer a owl:Class , gufo:Role ;
+    rdfs:subClassOf ttml2:ContentElement ;
+    rdfs:label "time container"@en ;
+    skos:definition "A content element in its role as the container of the timing of its children."@en ;
+    rdfs:comment "Object, then Role. The parent is ttml2:ContentElement. par and seq element types are later vocabulary and are not leaves of this claim."@en ;
+    cov:clauseNumber "12.4" .
+
+ttml2:hasImplicitDuration a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has implicit duration"@en ;
+    skos:definition "Relates a time container to the offset coordinate of its implicit duration."@en ;
+    rdfs:domain ttml2:TimeContainer ;
+    rdfs:range ttml2:OffsetCoordinate ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "12.4" .

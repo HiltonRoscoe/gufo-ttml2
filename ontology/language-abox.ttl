@@ -1,0 +1,17 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ttml2#language> ;
+    dc:title "gUFO-Timed Text Markup Language 2 language examples"@en ;
+    rdfs:comment """The tracked recommendation defines the TTML2 language."""@en .
+
+ttml2:thisRecommendation a ttml2:Ttml2Recommendation ;
+    rdfs:label "TTML2, 8 November 2018"@en ;
+    markup:defines ttml2:thisLanguage .
+
+ttml2:thisLanguage a ttml2:Ttml2Language ;
+    rdfs:label "TTML2"@en .
