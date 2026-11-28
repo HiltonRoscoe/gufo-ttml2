@@ -1,0 +1,12 @@
+{
+  "title": "gufo-ttml2",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "documents": "documents.ttl",
+    "language": "language.ttl",
+    "presentation": "presentation.ttl",
+    "time": "time.ttl",
+    "vocabulary": "vocabulary.ttl"
+  }
+}
