@@ -1,0 +1,34 @@
+machine XmlSpaceDefault_flag /* Superposition refinement. space is retained. defaulted records that the omitted attribute was treated as default. The gluing invariant is space = default exactly when defaulted is TRUE. */
+
+refines XmlSpaceDefault
+
+sees TtmlXmlSpace
+
+variables
+  space /* Retained from XmlSpaceDefault. */
+  defaulted /* The omitted attribute was treated as default. Not a second attribute class. */
+
+invariants
+  @typing_space space∈Space
+  @typing_defaulted defaulted∈BOOL
+  @glue space=default⇔defaulted=TRUE /* Gluing invariant. The effective value default is exactly the defaulting step. */
+
+events
+  event INITIALISATION
+  then
+  @init_space space ≔ absent
+  @init_defaulted defaulted ≔ FALSE
+  end
+
+  event consider /* The omitted attribute is treated as default. Refines consider. */
+  refines consider
+  any element
+  where
+  @grd_space space=absent
+  @grd_element element∈TtElement
+  then
+  @act_space space ≔ default
+  @act_defaulted defaulted ≔ TRUE
+  end
+
+end
