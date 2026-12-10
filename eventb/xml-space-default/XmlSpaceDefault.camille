@@ -1,0 +1,26 @@
+machine XmlSpaceDefault /* Abstract machine for clause 8.1.1. An omitted xml:space on the tt element is treated as default. A specified value is not this event. */
+
+sees TtmlXmlSpace
+
+variables
+  space /* Effective xml:space of the tt element under consideration. */
+
+invariants
+  @typing_space space∈Space
+
+events
+  event INITIALISATION
+  then
+  @init_space space ≔ absent
+  end
+
+  event consider /* Clause 8.1.1. An omitted attribute is treated as default. */
+  any element
+  where
+  @grd_space space=absent
+  @grd_element element∈TtElement
+  then
+  @act_space space ≔ default
+  end
+
+end

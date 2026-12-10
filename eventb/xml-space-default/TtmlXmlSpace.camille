@@ -1,0 +1,15 @@
+context TtmlXmlSpace /* Shallow context for clause 8.1.1. TtElement is the carrier a guard quantifies over. Space is machine state: the unspecified attribute and the two values the content model names. It is not a gUFO class and not an OWL enumeration. The documents module does not import this file. */
+
+sets
+  TtElement /* Individuals of ttml2:TtElement. The element stays a content element. */
+  Space /* Effective xml:space. Not an OWL class. */
+
+constants
+  absent
+  default
+  preserve
+
+axioms
+  @spaces partition(Space,{absent},{default},{preserve}) /* Unspecified, or the value default, or the value preserve. */
+
+end

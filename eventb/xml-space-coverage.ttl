@@ -1,0 +1,420 @@
+@prefix ttml2: <https://hiltonroscoe.com/ns/gufo/ttml2#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Clause-by-clause Event-B coverage for TTML2.
+# Not part of the reasoned ontology. Imports only the Event-B coverage vocabulary.
+# The development is eventb/xml-space-default/. Markup, XML 1.0, Namespaces, and
+# XSD 1.1 datatypes are already upstream and are not restated.
+
+<https://hiltonroscoe.com/ns/gufo/ttml2#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "gUFO-Timed Text Markup Language 2 Event-B coverage"@en ;
+    rdfs:comment "Sentences of the TTML2 recommendation considered for Rodin. No reasoned module imports this document."@en .
+
+ttml2:EventB-tt-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "context" ;
+    ebcov:subject ttml2:TtElement ;
+    ebcov:rodinComponent "TtmlXmlSpace.buc" ;
+    ebcov:rodinElement "TtElement" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TtElement; class: Transition; claim: the defaulting step quantifies over a tt element. The element stays a content element and is not the attribute value."@en ;
+    rdfs:label "xml:space tt element carrier"@en .
+
+ttml2:EventB-space a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TtmlXmlSpace.buc" ;
+    ebcov:rodinElement "Space" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: absent, default, and preserve are machine state. They are not a gUFO class. default and preserve are the two values named by the tt content model, and absent is the omitted attribute."@en ;
+    rdfs:label "xml:space value set"@en .
+
+ttml2:EventB-space-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TtmlXmlSpace.buc" ;
+    ebcov:rodinElement "spaces" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the partition is absent, default, and preserve. No member is added. preserve is not an after-value of the defaulting step."@en ;
+    rdfs:label "xml:space partition"@en .
+
+ttml2:EventB-space-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "XmlSpaceDefault.bum" ;
+    ebcov:rodinElement "space" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: space is absent until the omitted attribute is treated as default. The variable is not a second attribute class."@en ;
+    rdfs:label "xml:space variable"@en .
+
+ttml2:EventB-consider a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject ttml2:TtElement ;
+    ebcov:rodinComponent "XmlSpaceDefault.bum" ;
+    ebcov:rodinElement "consider" ;
+    ebcov:guard "space=absent" ;
+    ebcov:guard "element∈TtElement" ;
+    ebcov:action "space ≔ default" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TtElement; class: Transition; claim: space=absent, after default. Clause 8.1.1 requires an omitted xml:space on the tt element to be treated as default. A specified preserve is not this event."@en ;
+    rdfs:label "xml:space defaulting event"@en .
+
+ttml2:EventB-defaulted a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlSpaceDefault_flag.bum" ;
+    ebcov:rodinElement "defaulted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: defaulted is the machine view of the defaulting step. It is not a second xml:space value."@en ;
+    rdfs:label "xml:space defaulted flag"@en .
+
+ttml2:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlSpaceDefault_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: space=default exactly when defaulted=TRUE. space is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "xml:space gluing invariant"@en .
+
+ttml2:EventB-consider-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject ttml2:TtElement ;
+    ebcov:rodinComponent "XmlSpaceDefault_flag.bum" ;
+    ebcov:rodinElement "consider" ;
+    ebcov:refines "consider" ;
+    ebcov:guard "space=absent" ;
+    ebcov:guard "element∈TtElement" ;
+    ebcov:action "space ≔ default" ;
+    ebcov:action "defaulted ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TtElement; class: Transition; claim: space=absent, after default. The concrete event refines consider and records the flag. The presentation treatment of default and preserve is clause 8.2.10, which is not a leaf of this claim."@en ;
+    rdfs:label "xml:space defaulting refinement"@en .
+
+ttml2:EventB-8_1_1-root a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:TtElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TtElement; class: Classification; claim: cardinality one root via https://hiltonroscoe.com/ns/gufo/ttml2#hasRootElement. The tt element is the root of a content document. The element and the document stay distinct."@en ;
+    rdfs:label "8.1.1 root element"@en .
+
+ttml2:EventB-8_1_1-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:TtElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TtElement; class: Shape; claim: order head then body, each optional. The children co-exist. The shape is not a phase."@en ;
+    rdfs:label "8.1.1 head and body"@en .
+
+ttml2:EventB-8_1_1-lang a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:TtElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TtElement; class: Classification; claim: cardinality one xml:lang. An empty value means no default language. That meaning is not a before and after."@en ;
+    rdfs:label "8.1.1 xml:lang"@en .
+
+ttml2:EventB-8_1_1-duration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/ttml2#time. The root temporal extent takes the body's implicit duration, or zero when the body is absent. The duration coordinate is declared in the time document, which the documents document does not import."@en ;
+    rdfs:label "8.1.1 root temporal extent"@en .
+
+ttml2:EventB-8_1_1-extent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TtElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TtElement; class: Undetermined; claim: unresolved. When tts:extent is absent, the root container region's extent and origin are determined by the document processing context. The edition does not choose one region."@en ;
+    rdfs:label "8.1.1 root container region"@en .
+
+ttml2:EventB-prune a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:ContentElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ContentElement; class: Transition; claim: validity considers the child sequence after foreign elements, foreign attributes, and empty whitespace are removed. The checker rejects that assignment: not Event-B text at '∣' in children ≔ {c↦child(c)∣c∈dom(children)∧kept(c)}. A phase named pruned would drop which children remain."@en ;
+    rdfs:label "3.1 validity prune"@en .
+
+ttml2:EventB-3_1-instance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:DocumentInstance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#DocumentInstance; class: Classification; claim: subclass a reduced infoset associated with one abstract document type. A concrete XML encoding is permitted and is not required. The instance is not an XML document."@en ;
+    rdfs:label "3.1 document instance"@en .
+
+ttml2:EventB-3_1-media a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:DocumentInstance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#DocumentInstance; class: Undetermined; claim: unresolved. In an interchange context the media type is application/ttml+xml, with an optional profile parameter. The documents closure has no media-type class, and the edition does not choose the parameter."@en ;
+    rdfs:label "3.1 media type"@en .
+
+ttml2:EventB-3_1-wcag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:DocumentInstance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#DocumentInstance; class: Undetermined; claim: unresolved. The infoset should satisfy WCAG. That recommendation does not choose one after-state, and WCAG is not a class in this closure."@en ;
+    rdfs:label "3.1 accessibility"@en .
+
+ttml2:EventB-3_2_2-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:TransformationProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TransformationProcessor; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/ttml2#ContentProcessor. Supporting the transformation profiles is a standing capability. The processor and the transformation stay distinct."@en ;
+    rdfs:label "3.2.2 transformation processor"@en .
+
+ttml2:EventB-3_2_2-semantics a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:Transformation ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ttml2#Transformation; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#Transformation; class: Undetermined; claim: unresolved. The edition defines no target profile or format for transformation processing, so a rewrite has no single after-state. The event stays disjoint from the processor and from presentation."@en ;
+    rdfs:label "3.2.2 no transformation semantics"@en .
+
+ttml2:EventB-3_2_3-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:PresentationProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#PresentationProcessor; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/ttml2#ContentProcessor. Supporting the presentation profiles is a standing capability. The processor and the presentation stay distinct."@en ;
+    rdfs:label "3.2.3 presentation processor"@en .
+
+ttml2:EventB-3_2_3-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:Presentation ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ttml2#Presentation; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#Presentation; class: Undetermined; claim: unresolved. Two conforming presentation processors need not produce the same presentation. The edition allows another presentation model besides the conceptual formatting objects, and it does not choose one."@en ;
+    rdfs:label "3.2.3 presentation result"@en .
+
+ttml2:EventB-3_2_3-isd a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:Presentation ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ttml2#Presentation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/ttml2#documents. Intermediate synchronic document construction maps the source to an intermediate document. That document type is declared in the documents document, which the presentation document does not import. A phase named constructed would drop the document."@en ;
+    rdfs:label "3.2.3 intermediate document"@en .
+
+ttml2:EventB-generic-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:clauseNumber "3.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:ContentProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ContentProcessor; class: Undetermined; claim: unresolved. Generic processor conformance, which both processor clauses require, does not fix an order between validation and profile processing. The two steps may be interleaved. The edition does not choose one order."@en ;
+    rdfs:label "3.2 generic processing order"@en .
+
+ttml2:EventB-generic-abort a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:clauseNumber "3.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:ContentProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ContentProcessor; class: Undetermined; claim: unresolved. Processing of a required unsupported feature aborts unless an end-user or implementation-specific override applies. The edition does not choose the override's after-state."@en ;
+    rdfs:label "3.2 abort override"@en .
+
+ttml2:EventB-generic-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:clauseNumber "3.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/ttml2#documents. Generic conformance instantiates and validates a document instance. The document classes are declared in the documents document, which the presentation document does not import. XML well-formedness stays the XML machine and is not restated."@en ;
+    rdfs:label "3.2 document outside the closure"@en .
+
+ttml2:EventB-4_1-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:ContentDocumentType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ContentDocumentType; class: Classification; claim: cardinality one https://hiltonroscoe.com/ns/gufo/ttml2#TtElement root. The type is an instance of the document-type powertype and a subkind of document instance. The schemas are a superset of the constraints and are not a phase."@en ;
+    rdfs:label "4.1 content document type"@en .
+
+ttml2:EventB-4_2-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:IntermediateDocumentType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#IntermediateDocumentType; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/ttml2#ContentDocumentType. The root is not the tt element of a content document. The ISD vocabulary is not a leaf of this claim."@en ;
+    rdfs:label "4.2 intermediate document type"@en .
+
+ttml2:EventB-4_3-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:ProfileDocumentType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ProfileDocumentType; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/ttml2#ContentDocumentType. A profile document defines constraints on features. Ingesting one is optional unless the profile feature is claimed, which is a standing capability and not a phase."@en ;
+    rdfs:label "4.3 profile document type"@en .
+
+ttml2:EventB-5_1-namespaces a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns:NamespaceName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns#NamespaceName; class: Classification; claim: enumeration of the TTML namespace names. The namespace-name class is imported. The URIs are individuals. Namespaces in XML has no Event-B model, and this development does not restate it."@en ;
+    rdfs:label "5.1 namespace names"@en .
+
+ttml2:EventB-5_1-prefix a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlns:NamespaceName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns#NamespaceName; class: Undetermined; claim: unresolved. A document may bind any prefix that satisfies Namespaces in XML. The edition does not choose one prefix. The expanded name of tt stays the functional link already in the vocabulary module."@en ;
+    rdfs:label "5.1 prefix binding"@en .
+
+ttml2:EventB-12_3_1-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:TimeExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeExpression; class: Classification; claim: disjoint offset, clock, and wallclock forms, and functional https://hiltonroscoe.com/ns/gufo/ttml2#hasTimeBase. A wallclock expression's time base is clock. The expression is not the coordinate and not an XSD literal. The XSD assessment machine is not restated."@en ;
+    rdfs:label "12.3.1 time-expression forms"@en .
+
+ttml2:EventB-12_3_1-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:TimeExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeExpression; class: Shape; claim: order of the clock, offset, and wallclock productions. The grammar lists co-existing parts of one expression. The shape is not a phase."@en ;
+    rdfs:label "12.3.1 grammar"@en .
+
+ttml2:EventB-12_3_1-leap a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TimeExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeExpression; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/ttml2#presentation. During presentation processing, a seconds value of 60 outside clock local or utc is treated as 59. Presentation is declared in the presentation document, which the time document does not import. Applying the replacement in every mode would drop that enabling condition."@en ;
+    rdfs:label "12.3.1 leap second"@en .
+
+ttml2:EventB-12_3_1-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TimeExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeExpression; class: Undetermined; claim: unresolved. A frames term with the clock time base, a sub-frames term with that time base, and a wallclock form with another time base are errors. The edition does not say what differs after the error."@en ;
+    rdfs:label "12.3.1 time-expression errors"@en .
+
+ttml2:EventB-12_4-duration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:TimeContainer ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeContainer; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/ttml2#hasImplicitDuration. An anonymous span's implicit duration is indefinite in a parallel container and zero in a sequential container. The container is a role of a content element. The duration is not a phase."@en ;
+    rdfs:label "12.4 implicit duration"@en .
+
+ttml2:EventB-12_4-smil a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TimeContainer ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeContainer; class: Undetermined; claim: unresolved. Mixed content takes its implicit duration from SMIL 3.0 time containers and from the timeContainer endsync rules. That text is not in this pin, and the edition does not restate one duration."@en ;
+    rdfs:label "12.4 SMIL duration"@en .
+
+ttml2:EventB-A-encodings a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:ConcreteEncoding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ConcreteEncoding; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/ttml2#Xml10ConcreteEncoding and https://hiltonroscoe.com/ns/gufo/ttml2#InfosetConcreteEncoding. The five named character entities are the XML set. The encoding is not an XML document."@en ;
+    rdfs:label "A concrete encodings"@en .
+
+ttml2:EventB-A-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:DocumentInstance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#DocumentInstance; class: Undetermined; claim: unresolved. In the absence of other requirements the instance should be well-formed XML 1.0 in UTF-8. Other requirements may select another encoding, and the edition does not choose which. XML well-formedness stays the XML machine and is not restated."@en ;
+    rdfs:label "A encoding choice"@en .
+
+ttml2:EventB-A-xml a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. A well-formed XML 1.0 document is the XML document class. The documents document does not import that ontology, and alignment is not an import."@en ;
+    rdfs:label "A XML document outside the closure"@en .
+
+ttml2:EventB-B_2-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:ContentElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ContentElement; class: Shape; claim: order namespace URI, local name, children, and attributes. Children are reduced to element and character information items, which co-exist. The shape is not a phase. The element is not an XML element."@en ;
+    rdfs:label "B.2 element information item"@en .
+
+ttml2:EventB-I_1-link a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:ClockCoordinate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ClockCoordinate; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsddt#hasDatatype to the duration datatype. The coordinate is the abstract individual. Clock time is independent of media time. The link is not the arithmetic."@en ;
+    rdfs:label "I.1 clock coordinate"@en .
+
+ttml2:EventB-I_1-clock a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:ClockCoordinate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ClockCoordinate; class: Transition; claim: a clock expression that does not use ticks denotes 3600 hours plus 60 minutes plus seconds, and a present fraction is added to that seconds component. An absent component is zero. The checker rejects that assignment: not Event-B text at '3' in C ≔ 3600*hours+60*minutes+seconds+fraction. It also rejects not Event-B text at '0' in hours ≔ 0. A phase named mapped would drop the clock arithmetic."@en ;
+    rdfs:label "I.1 clock arithmetic"@en .
+
+ttml2:EventB-I_1-ticks a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:ClockCoordinate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ClockCoordinate; class: Transition; claim: a ticks expression denotes ticks divided by the tick rate. The checker rejects that assignment: not Event-B text at '/' in C ≔ ticks/tickRate. A phase named mapped would drop the division."@en ;
+    rdfs:label "I.1 tick arithmetic"@en .
+
+ttml2:EventB-I_1-epoch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TimeBase ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeBase; class: Transition; claim: epochOffset is the difference between midnight in the clock mode and the start of the epoch, fixed once before the root temporal extent, with no midnight or discontinuity in between. The checker rejects that assignment: not Event-B text at '-' in epochOffset ≔ localMidnight-epochBegin. A phase named determined would drop the difference and the midnight condition."@en ;
+    rdfs:label "I.1 epoch offset"@en .
+
+ttml2:EventB-I_1-real a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:ClockCoordinate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#ClockCoordinate; class: Transition; claim: local real time adds the clock time, the epoch offset, and the discontinuity offset. The checker rejects that assignment: not Event-B text at '+' in R ≔ C+epochOffset+discontinuityOffset. A phase named related would drop the sum."@en ;
+    rdfs:label "I.1 clock and real time"@en .
+
+ttml2:EventB-I_2-link a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:OffsetCoordinate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#OffsetCoordinate; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsddt#hasDatatype to the duration datatype. The offset coordinate stays an atomic value. The media-time arithmetic is not that link."@en ;
+    rdfs:label "I.2 offset coordinate"@en .
+
+ttml2:EventB-I_2-media a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:OffsetCoordinate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#OffsetCoordinate; class: Transition; claim: a clock or offset expression that does not use ticks denotes the reference begin plus 3600 hours plus 60 minutes plus seconds plus the frame term divided by the effective frame rate. The checker rejects that assignment: not Event-B text at '+' in M ≔ referenceBegin+3600*hours+60*minutes+seconds+((frames+(subFrames/subFrameRate))/effectiveFrameRate). A phase named advanced would drop the media arithmetic."@en ;
+    rdfs:label "I.2 media arithmetic"@en .
+
+ttml2:EventB-I_2-ticks a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:OffsetCoordinate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#OffsetCoordinate; class: Transition; claim: an offset expression that uses ticks denotes the reference begin plus ticks divided by the tick rate. The checker rejects that assignment: not Event-B text at '+' in M ≔ referenceBegin+ticks/tickRate. A phase named advanced would drop the division."@en ;
+    rdfs:label "I.2 tick media arithmetic"@en .
+
+ttml2:EventB-I_2-real a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:OffsetCoordinate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#OffsetCoordinate; class: Transition; claim: local real time multiplies media time by the play rate and adds the epoch offset. The checker rejects that assignment: not Event-B text at '*' in R ≔ playRate*M+epochOffset. A phase named related would drop the product."@en ;
+    rdfs:label "I.2 media and real time"@en .
+
+ttml2:EventB-I_2-sibling a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/ttml2#documents. In a sequential container the reference begin is the active end of the prior sibling timed element. That element is a content element, declared in the documents document, which the time document does not import."@en ;
+    rdfs:label "I.2 prior sibling"@en .
+
+ttml2:EventB-I_2-play a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TimeBase ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeBase; class: Undetermined; claim: unresolved. The play rate is 1 when the document processing context does not set it, and otherwise it may vary during presentation. The edition does not choose one varying rate. An extra media offset may be introduced when the document and the media object do not share a begin, and the edition does not choose that offset."@en ;
+    rdfs:label "I.2 play rate"@en .
+
+ttml2:EventB-I_3-link a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ttml2:TimeBase ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeBase; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/ttml2#clockTimeBase, https://hiltonroscoe.com/ns/gufo/ttml2#mediaTimeBase, and https://hiltonroscoe.com/ns/gufo/ttml2#smpteTimeBase. The three time bases stay distinct individuals. The SMPTE arithmetic is not that enumeration."@en ;
+    rdfs:label "I.3 time bases"@en .
+
+ttml2:EventB-I_3-smpte a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TimeBase ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeBase; class: Transition; claim: continuous SMPTE time subtracts the dropped frames from the counted frames, adds the sub-frame term, and divides by the effective frame rate. Counted frames scale the clock components by the frame rate. The checker rejects that assignment: not Event-B text at '-' in S ≔ (countedFrames-droppedFrames+(subFrames/subFrameRate))/effectiveFrameRate. It also rejects not Event-B text at '3' in countedFrames ≔ (3600*hours+60*minutes+seconds)*frameRate+frames. A phase named counted would drop the drop-frame arithmetic."@en ;
+    rdfs:label "I.3 SMPTE arithmetic"@en .
+
+ttml2:EventB-I_3-drop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TimeBase ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeBase; class: Transition; claim: dropNTSC, dropPAL, and any other drop mode each fix one dropped-frame count, including zero. The checker rejects those assignments: not Event-B text at '*' in droppedFrames ≔ (hours*54+minutes-floor(minutes/10))*2 and not Event-B text at '*' in droppedFrames ≔ (hours*27+floor(minutes/2)-floor(minutes/20))*4 and not Event-B text at '0' in droppedFrames ≔ 0. A phase named dropped would drop which count the mode selects."@en ;
+    rdfs:label "I.3 dropped frames"@en .
+
+ttml2:EventB-I_3-marker a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ttml2:TimeBase ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ttml2#TimeBase; class: Undetermined; claim: unresolved. When marker mode is discontinuous there is no direct relationship to media time or local real time. Time expressions then refer to synchronization events the document processing context emits, and the edition does not choose one event."@en ;
+    rdfs:label "I.3 discontinuous markers"@en .

@@ -20,6 +20,14 @@ The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, 
 
 Definitions in the Turtle are original wording. `ttml2:specQuote` is declared and unused.
 
+## Event-B
+
+Read with `skills/eventb-spec-reading/SKILL.md` against `references/REC-ttml2-20181108.html`. Markup, XML 1.0, Namespaces in XML 1.0, and XSD 1.1 datatypes are already on `main` and are not restated. Namespaces has no Event-B model. A carrier is a class declared in the module that declares the clause's term, or in a document that module imports.
+
+Clause 8.1.1 is a transition. An omitted `xml:space` on the `tt` element is treated as `default`. The development is `eventb/xml-space-default/`. The clause-by-clause registry is `eventb/xml-space-coverage.ttl`. It does not import a reasoned module, and no reasoned module imports the Event-B coverage vocabulary.
+
+The validity prune and the clock, tick, media, epoch, real-time, drop-frame, and SMPTE arithmetic stay recorded. The checker rejects those assignments, so the development does not replace them with a phase.
+
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
 
@@ -35,6 +43,8 @@ ontology/alignment.ttl         markup:alignsWith XML 1.0
 ontology/references.ttl        citation records
 ontology/clauses.ttl           leaf manifest
 ontology/coverage.ttl          one Coverage- entry per leaf
+eventb/xml-space-default/      Camille context, abstract machine, concrete machine
+eventb/xml-space-coverage.ttl  clause-by-clause Event-B registry
 ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
